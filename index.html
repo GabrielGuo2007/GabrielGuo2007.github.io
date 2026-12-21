@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郭正幸鑫 · 无人机航测与三维建模作品集</title>
+<style>
+  :root{
+    --navy:#0f2a43; --navy2:#17365d; --blue:#1f4e79;
+    --gold:#f5a623; --ink:#1a2430; --gray:#5b6b7a; --line:#e3ebf2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f4f7fa;line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#0f2a43,#17365d 55%,#1f4e79);color:#fff;padding:56px 0 44px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--gold)}
+  .hero .kicker{color:var(--gold);font-size:13px;letter-spacing:3px;font-weight:700}
+  .hero h1{font-size:clamp(28px,5vw,44px);margin:14px 0 10px;line-height:1.25}
+  .hero .sub{color:#cfe0f0;font-size:16px;max-width:680px}
+  .hero .tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .tags span{background:rgba(255,255,255,.12);border:1px solid rgba(245,166,35,.5);color:#fff;font-size:13px;padding:5px 13px;border-radius:20px}
+  .hero .contact{margin-top:24px;font-size:14px;color:#e6eef6}
+  .hero .contact a{color:var(--gold);text-decoration:none}
+
+  /* 说明条 */
+  .notice{background:#fff8ec;border-left:5px solid var(--gold);padding:14px 18px;margin:22px 0;font-size:13.5px;color:#7a5a1e;border-radius:0 8px 8px 0}
+
+  /* 模块 */
+  .mod{background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(15,42,67,.07);margin-bottom:24px;overflow:hidden}
+  .mod-head{padding:20px 24px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:14px}
+  .mod-num{background:var(--gold);color:#fff;font-weight:800;font-size:15px;min-width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .mod-head h2{font-size:19px;color:var(--navy2)}
+  .mod-head .en{font-size:11px;color:#9aa8b5;letter-spacing:1px;margin-top:2px}
+  .mod-body{padding:18px 24px 24px}
+  .mod-body .desc{font-size:14px;color:var(--gray);margin-bottom:16px}
+  .badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:5px;margin-right:6px;font-weight:700;vertical-align:middle}
+  .badge-practice{background:#e8f0f7;color:var(--blue)}
+  .badge-contest{background:#fdf0dd;color:#b8770a}
+  .badge-key{background:#e7f4ea;color:#1e7a38}
+
+  /* 图片网格 - flex 自适应，各图按原始比例，不拉伸不裁切 */
+  .grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+  figure{background:#fafcfd;border:1px solid var(--line);border-radius:9px;overflow:hidden;cursor:zoom-in;transition:transform .2s,box-shadow .2s;flex:1 1 300px;min-width:260px;margin:0}
+  figure:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,42,67,.12)}
+  figure img{width:100%;height:auto;display:block;background:#0d1117}
+  figcaption{font-size:12px;color:#7a8794;padding:10px 12px;text-align:center;border-top:1px solid var(--line)}
+  figure.full{flex:1 1 100%}
+  figure.portrait{flex:0 1 420px;max-width:420px;margin:0 auto}
+  @media(max-width:640px){figure{flex:1 1 100%;min-width:0}figure.portrait{max-width:100%;flex:1 1 100%}}
+
+  /* 信息卡 */
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+  .info .cell{background:#f2f6fa;border-radius:8px;padding:13px 15px}
+  .info .lab{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+  .info .val{font-size:13px;color:#33485c;margin-top:5px}
+
+  /* 结尾 */
+  .end{background:var(--navy2);color:#fff;border-radius:12px;padding:28px;margin-bottom:24px}
+  .end h3{color:var(--gold);font-size:17px;margin-bottom:10px}
+  .end p{color:#e6eef6;font-size:14px;margin-bottom:8px}
+  .end .contact-box{margin-top:18px;background:rgba(255,255,255,.08);border-radius:8px;padding:15px 18px;font-size:15px}
+  .end .contact-box a{color:var(--gold);text-decoration:none}
+  .footer{text-align:center;color:#9aa8b5;font-size:12px;padding:20px 0 40px}
+
+  /* 灯箱 */
+  .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:999;align-items:center;justify-content:center;padding:20px}
+  .lightbox.active{display:flex}
+  .lightbox img{max-width:100%;max-height:90vh;object-fit:contain;border-radius:6px}
+  .lightbox .close{position:absolute;top:18px;right:24px;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+  .lightbox .cap{position:absolute;bottom:20px;color:#ccc;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">作品集 · PORTFOLIO</div>
+    <h1>无人机航测与三维建模<br>实践成果合集</h1>
+    <div class="sub">多次课程练习与学科竞赛的环节记录 · 航线规划 / 飞行采集 / 空三建模 / 点云生成 / 纹理贴图 / 成果提交</div>
+    <div class="tags">
+      <span>地理信息科学 · 本科在读</span>
+      <span>专业排名前 5%</span>
+      <span>ArcGIS / ENVI / QGIS</span>
+      <span>C++ / Python 基础</span>
+      <span>正在自学点云算法</span>
+    </div>
+    <div class="contact">郭正幸鑫 · <a href="tel:17830826537">17830826537</a> · <a href="mailto:663511548@qq.com">663511548@qq.com</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="notice">
+    <b>说明：</b>以下截图来自本人多次练习与竞赛的不同批次实践，按能力模块归类展示，<b>非同一次任务的连续截图</b>。各批次测区与建筑对象不同属正常情况。点击任意图片可放大查看细节。
+  </div>
+
+  <!-- 模块1 -->
+  <section class="mod">
+    <div class="mod-head"><div class="mod-num">01</div><div><h2>航线规划</h2><div class="en">ROUTE PLANNING</div></div></div>
+    <div class="mod-body">
+      <div class="desc"><span class="badge badge-practice">练习批次</span>在某次航线规划练习中，于测区 A 完成航线设计：设置航线角度 28°、航线外扩 80、航线间隔 37.60 m、最小拍照间隔 1.66 s，规划拍照数 880 张，采用仿地飞行模式适应地形起伏。</div>
+      <div class="grid">
+        <figure class="full"><img src="images/08_航线规划图.jpg" alt="航线规划"><figcaption>测区A航线规划界面 · 黄色航线覆盖测区并布设像控点</figcaption></figure>
+        <figure class="portrait"><img src="images/07_航线规划参数.jpg" alt="航线参数"><figcaption>航线参数：角度28° / 外扩80 / 间隔37.60m / 880张（竖屏原图）</figcaption></figure>
+      </div>
+      <div class="info">
+        <div class="cell"><div class="lab">关键参数</div><div class="val">测区面积 0.017 km²｜航程 3.517 km<br>预计飞行 00:58｜拍照 880 张</div></div>
+        <div class="cell"><div class="lab">能力体现</div><div class="val">依据测区地形与成图精度独立设置航线参数，理解重叠度与航高对建模质量的影响</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块2 -->
+  <section class="mod">
+    <div class="mod-head"><div class="mod-num">02</div><div><h2>飞行采集</h2><div class="en">DATA CAPTURE</div></div></div>
+    <div class="mod-body">
+      <div class="desc"><span class="badge badge-practice">练习批次</span>在无人机仿真平台上完成航线自动飞行，通过遥控器地面站实时监控航点、航程与飞行状态，熟悉从航线加载到影像采集的操作流程。</div>
+      <div class="grid">
+        <figure><img src="images/01_无人机模拟飞行.jpg" alt="仿真飞行"><figcaption>无人机仿真飞行 · 建筑测区上空执行航线</figcaption></figure>
+        <figure><img src="images/03_遥控器航线监控.jpg" alt="地面站监控"><figcaption>遥控器地面站 · 航线与飞行状态实时监控</figcaption></figure>
+      </div>
+      <div class="info">
+        <div class="cell"><div class="lab">操作要点</div><div class="val">熟悉遥控器 / 地面站操作，掌握航线执行与飞行状态判读</div></div>
+        <div class="cell"><div class="lab">能力体现</div><div class="val">理解飞行采集环节对后续空三建模质量的基础性作用</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块3 -->
+  <section class="mod">
+    <div class="mod-head"><div class="mod-num">03</div><div><h2>空三建模与点云生成</h2><div class="en">AERIAL TRIANGULATION & POINT CLOUD</div></div></div>
+    <div class="mod-body">
+      <div class="desc"><span class="badge badge-contest">竞赛/练习批次</span>在摄影测量软件中导入航摄影像与像控点，完成空三解算与密集匹配，生成点云与三维模型。数据树完整呈现从控制点、空三、密集匹配点云到 DSM、真正射影像的处理链路。</div>
+      <div class="grid">
+        <figure><img src="images/02_空三建模数据树.jpg" alt="空三数据树"><figcaption>建模工程数据树 · 控制点/空三/密集匹配点云/DSM/正射影像</figcaption></figure>
+        <figure><img src="images/06_点云与模型.jpg" alt="点云与模型"><figcaption>密集匹配点云（蓝点）与建筑物三维模型</figcaption></figure>
+      </div>
+      <div class="info">
+        <div class="cell"><div class="lab">处理链路</div><div class="val">像控点 → 空三 → 密集匹配点云 → 三维模型 → DSM / 正射影像</div></div>
+        <div class="cell"><div class="lab">点云认知 <span class="badge badge-key">加分</span></div><div class="val">直观理解点云与三维模型表面的对应关系，为点云算法学习打下实践基础</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块4 -->
+  <section class="mod">
+    <div class="mod-head"><div class="mod-num">04</div><div><h2>三维建模与纹理贴图</h2><div class="en">MODELING & TEXTURING</div></div></div>
+    <div class="mod-body">
+      <div class="desc"><span class="badge badge-contest">竞赛/练习批次</span>在三维建模软件中对空三成果进行单体化与模型修整，导入点云辅助校核，完成纹理贴图并输出带真实纹理的建筑物三维模型。以下为不同批次的三组成果。</div>
+      <div class="grid">
+        <figure><img src="images/04_三维模型线框.jpg" alt="批次A"><figcaption>批次A · 建筑物三维模型白模与航线线框</figcaption></figure>
+        <figure><img src="images/09_贴图成果.jpg" alt="批次B"><figcaption>批次B · 高层建筑纹理贴图成果</figcaption></figure>
+        <figure class="portrait"><img src="images/10_导入点云建模.jpg" alt="批次C"><figcaption>批次C · 建模软件中导入点云辅助建模</figcaption></figure>
+      </div>
+      <div class="info">
+        <div class="cell"><div class="lab">工具与操作</div><div class="val">三维建模软件模型编辑、点云导入、纹理贴图与成果输出</div></div>
+        <div class="cell"><div class="lab">能力体现</div><div class="val">多批次实操积累了模型修整与贴图经验，理解点云在建模校核中的作用</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块5 -->
+  <section class="mod">
+    <div class="mod-head"><div class="mod-num">05</div><div><h2>成果提交</h2><div class="en">SUBMISSION</div></div></div>
+    <div class="mod-body">
+      <div class="desc"><span class="badge badge-contest">竞赛批次</span>完成数据处理与成果整理后，通过竞赛平台提交最终成果，系统提示 100% 上传成功，标志该批次航测任务闭环完成。</div>
+      <div class="grid">
+        <figure><img src="images/05_成果提交成功.jpg" alt="成果提交"><figcaption>成果提交界面 · "100% 上传成功"提示</figcaption></figure>
+      </div>
+      <div class="info">
+        <div class="cell"><div class="lab">闭环能力</div><div class="val">从规划、采集、建模到提交，具备独立推进航测数据处理全流程的基础能力</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <div class="end">
+    <h3>期待与您沟通</h3>
+    <p>通过多次练习与竞赛，系统熟悉无人机航测各环节操作，具备独立推进航测数据处理流程的基础能力，并对点云数据在三维重建中的应用建立直观认识。</p>
+    <p>态度：愿意从基础做起，把 GIS / 航测背景与点云算法结合，在团队中快速成长。</p>
+    <div class="contact-box">
+      郭正幸鑫 · 湖南师范大学 地理信息科学<br>
+      手机：<a href="tel:17830826537">17830826537</a> · 邮箱：<a href="mailto:663511548@qq.com">663511548@qq.com</a>
+    </div>
+  </div>
+
+  <div class="footer">本作品集图片均为本人实际操作过程与成果记录 · 按能力模块归类展示</div>
+</div>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lb"><span class="close" id="lbClose">&times;</span><img id="lbImg" src=""><div class="cap" id="lbCap"></div></div>
+
+<script>
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  document.querySelectorAll('figure').forEach(f=>{
+    f.addEventListener('click',()=>{
+      lbImg.src=f.querySelector('img').src;
+      lbCap.textContent=f.querySelector('figcaption').textContent;
+      lb.classList.add('active');
+    });
+  });
+  function close(){lb.classList.remove('active');lbImg.src='';}
+  document.getElementById('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+</script>
+</body>
+</html>
